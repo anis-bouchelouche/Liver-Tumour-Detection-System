@@ -5,12 +5,12 @@ segmentation pipeline (from the original graduation thesis) with a polished clin
 dashboard, axial viewer, and tumour-to-vessel distance analysis (TotalSegmentator).
 
 ```
-F:\Tumor DS\
-├── models\               trained weights (segformer.pth, unet.pth)
-├── data\                 test CT volumes (volume-41.nii, volume-42.nii)
-├── logo.png              Hepalys brand asset (served by backend → frontend)
-├── backend\              FastAPI inference service
-└── frontend\             Next.js 14 web UI (App Router, TypeScript, Tailwind)
+Liver-Tumour-Detection-System/
+├── models/               trained weights (segformer.pth, unet.pth)
+├── data/                 test CT volumes (volume-41.nii, volume-42.nii)
+├── logo.png              Hepalys brand asset (served by backend -> frontend)
+├── backend/              FastAPI inference service
+└── frontend/             Next.js 14 web UI (App Router, TypeScript, Tailwind)
 ```
 
 ## One-time setup
@@ -18,7 +18,7 @@ F:\Tumor DS\
 ### Backend (Python 3.10+ recommended; tested on 3.12)
 
 ```powershell
-# From F:\Tumor DS\backend
+cd backend
 python -m pip install -r requirements.txt
 ```
 
@@ -28,18 +28,18 @@ first vessel-distance run, TotalSegmentator's task='total' weights (~1 GB).
 ### Frontend (Node 20+)
 
 ```powershell
-# From F:\Tumor DS\frontend
+cd frontend
 npm install
 ```
 
 ## Run
 
-Open **two** PowerShell windows.
+Open **two** terminal windows from the repository root.
 
 ### Window 1 — backend (port 8000)
 
 ```powershell
-cd "F:\Tumor DS\backend"
+cd backend
 $env:PYTHONIOENCODING="utf-8"
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
@@ -50,7 +50,7 @@ complete`. Visit http://127.0.0.1:8000/api/health to confirm.
 ### Window 2 — frontend (port 3000)
 
 ```powershell
-cd "F:\Tumor DS\frontend"
+cd frontend
 npm run dev
 ```
 
